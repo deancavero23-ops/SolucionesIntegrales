@@ -23,6 +23,13 @@ main{padding:14px 14px 90px;max-width:720px;margin:0 auto}
 .boton.ancho{width:100%}
 .boton.pequeno{min-height:40px;font-size:14px;padding:8px 12px}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.modal-instalar{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-instalar[hidden]{display:none}
+.modal-caja{background:#fff;border-radius:16px;padding:20px;max-width:460px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.modal-caja h2{margin:0 0 12px;color:var(--azul);font-size:20px}
+.modal-caja ol{padding-left:22px;line-height:1.6;margin:8px 0}
+.modal-caja li{margin:7px 0}
+.modal-caja .aviso{font-size:13px;color:#5b6b78;line-height:1.5;margin:10px 0}
 .estado{padding:12px;border-radius:10px;font-size:15px;font-weight:700;text-align:center;margin-bottom:10px}
 .estado.ok{background:#fff2e6;color:var(--negro);border:1px solid #f5c99a}
 .estado.alerta{background:#fff4e5;color:var(--naranja);border:1px solid #f0d0a8}

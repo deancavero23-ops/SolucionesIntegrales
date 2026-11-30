@@ -16,11 +16,14 @@ header p{margin:2px 0 0;font-size:13px;opacity:.9}
 main{max-width:720px;margin:0 auto;padding:18px}
 .tarjeta{background:#fff;border:2px solid #dcdcdc;border-radius:14px;padding:18px;margin-bottom:14px;text-align:center}
 .tarjeta h2{margin:0 0 10px;color:#f07010;font-size:19px}
-.qr{width:300px;max-width:100%;border:1px solid #dcdcdc;border-radius:12px;background:#fff}
-ol{text-align:left;line-height:1.6;padding-left:22px}
+.qr{width:280px;max-width:100%;border:1px solid #dcdcdc;border-radius:12px;background:#fff}
+ol{text-align:left;line-height:1.6;padding-left:22px;margin:8px 0}
+li{margin:7px 0}
 a.enlace{color:#f07010;font-weight:700;word-break:break-all}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:10px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:700;margin-top:8px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:10px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:700;margin-top:8px;border:0;font-size:15px}
+.boton.verde{background:#f07010}
 .aviso{font-size:13px;color:#5b6b78;line-height:1.5}
+.destacado{background:#fff4e8;border-left:5px solid #f07010;border-radius:8px;padding:10px 12px;text-align:left;font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -30,17 +33,31 @@ a.enlace{color:#f07010;font-weight:700;word-break:break-all}
 </header>
 <main>
   <div class="tarjeta">
-    <h2>Escaneá con la cámara del celular</h2>
+    <h2>1. Escaneá el QR</h2>
     <img class="qr" src="qr-instalar.png" alt="QR para instalar la app">
-    <p class="aviso">Abre en Chrome → menú ⋮ → <b>Agregar a pantalla de inicio</b> o <b>Instalar app</b>.</p>
-    <p class="aviso"><b>387 327 3401</b></p>
+    <p class="aviso">Si te abre el navegador y no pasa nada más, seguí con el paso 2. Eso es normal: <b>primero se abre, después se instala</b>.</p>
+    <a class="boton verde" href="https://deancavero23-ops.github.io/SolucionesIntegrales/app-movil/" target="_blank" rel="noopener">Abrir la app</a>
   </div>
+
+  <div class="tarjeta">
+    <h2>2. Según tu celular</h2>
+    <div id="pasos" class="destacado">Detectando tu navegador…</div>
+    <p class="aviso">También podés abrir la app y tocar el botón <b>📲 Instalar app en mi celular</b>: te muestra los pasos y, si el navegador lo permite, instala directo.</p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>¿Por qué no se descarga como un archivo?</h2>
+    <p class="aviso">Porque es una <b>PWA</b>: se instala desde el menú del navegador y queda como un ícono en la pantalla, como cualquier app. No es un APK ni ocupa una descarga grande. Después de instalada abre sin internet.</p>
+    <p class="aviso">Si la abriste desde WhatsApp, Facebook, Instagram o Telegram, el menú de esas apps <b>no instala</b>. Tenés que abrirla en <b>Chrome</b> (Android) o <b>Safari</b> (iPhone).</p>
+  </div>
+
   <div class="tarjeta">
     <h2>Si no podés escanear</h2>
     <p>Escribí esta dirección en el Chrome del celular:</p>
     <p><a class="enlace" href="https://deancavero23-ops.github.io/SolucionesIntegrales/app-movil/">deancavero23-ops.github.io/SolucionesIntegrales/app-movil/</a></p>
-    <a class="boton" href="https://deancavero23-ops.github.io/SolucionesIntegrales/app-movil/" target="_blank" rel="noopener">Abrir app en el navegador</a>
+    <p class="aviso"><b>387 327 3401</b></p>
   </div>
+
   <div class="tarjeta">
     <h2>Qué incluye</h2>
     <ol>
@@ -50,8 +67,24 @@ a.enlace{color:#f07010;font-weight:700;word-break:break-all}
       <li>Informes PDF con recomendaciones y garantía de 30 días.</li>
       <li>Demos de publicación, consulta e informe.</li>
     </ol>
-    <p class="aviso">Funciona sin internet después de instalada. No pide permisos raros ni sube tus datos.</p>
+    <p class="aviso">No pide permisos raros ni sube tus datos a internet.</p>
   </div>
 </main>
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var dentro = /WhatsApp|FBAN|FBAV|Instagram|Telegram|Messenger|Snapchat|TikTok/i.test(ua);
+  var html;
+  if (dentro) {
+    html = '<b>Estás dentro de otra app.</b><ol><li>Tocá el menú <b>⋮</b> o <b>Compartir</b>.</li><li>Elegí <b>Abrir en Chrome</b> (Android) o <b>Abrir en Safari</b> (iPhone).</li><li>Desde ahí, tocá el menú y elegí <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li></ol>';
+  } else if (ios) {
+    html = '<b>iPhone / iPad (Safari):</b><ol><li>Tocá el botón <b>Compartir</b> (cuadrado con flecha arriba).</li><li>Deslizá y elegí <b>Agregar a pantalla de inicio</b>.</li><li>Confirmá con <b>Agregar</b>.</li></ol>';
+  } else {
+    html = '<b>Android (Chrome):</b><ol><li>Tocá el menú <b>⋮</b> arriba a la derecha.</li><li>Elegí <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li><li>Confirmá con <b>Instalar</b>.</li></ol>';
+  }
+  document.getElementById('pasos').innerHTML = html;
+})();
+</script>
 </body>
 </html>

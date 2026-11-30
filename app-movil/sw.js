@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'si-v13';
+const VERSION = 'si-v14';
 const ARCHIVOS = [
   './', './index.html', './app.js', './estilos.css', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './logo.png',

@@ -29,6 +29,11 @@
       <button class="boton verde ancho" id="btnMarcarPublicado">✅ Marcar publicado hoy</button>
       <p class="aviso">Cada 2 días se Sugiere una tarjeta nueva para WhatsApp, Instagram, Facebook y TikTok.</p>
     </div>
+    <div class="tarjeta" id="tarjetaInstalar">
+      <h2>Instalar en el celular</h2>
+      <button class="boton verde ancho" id="btnInstalar">📲 Instalar app en mi celular</button>
+      <p class="aviso" id="estadoInstalar">No se descarga como archivo: se instala desde el menú del navegador. Tocá el botón y te mostramos los pasos.</p>
+    </div>
     <div class="tarjeta">
       <h2>Accesos rápidos</h2>
       <div class="rejilla">
@@ -179,6 +184,15 @@
   <button data-ir="informes"><span class="ico">📄</span>Informes</button>
   <button data-ir="ajustes"><span class="ico">⚙️</span>Ajustes</button>
 </nav>
+
+<div id="modalInstalar" class="modal-instalar" hidden>
+  <div class="modal-caja">
+    <h2>Cómo instalar la app</h2>
+    <div id="pasosInstalar"></div>
+    <p class="aviso">La app no baja como archivo ni ocupa una app grande: se agrega a la pantalla de inicio y después abre sin internet.</p>
+    <button class="boton gris ancho" id="btnCerrarInstalar">Cerrar</button>
+  </div>
+</div>
 
 <div id="toast"></div>
 <div id="informePDF"></div>

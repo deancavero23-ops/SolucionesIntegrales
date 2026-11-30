@@ -45,6 +45,45 @@ function aviso(texto) {
   clearTimeout(aviso._t);
   aviso._t = setTimeout(() => t.classList.remove('visible'), 3200);
 }
+/* ---------- Instalación de la PWA (no es una descarga) ---------- */
+let promptInstalar = null;
+function yaInstalada() {
+  return window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+}
+function pasosSegunNavegador() {
+  const ua = navigator.userAgent || '';
+  const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const dentroDeApp = /WhatsApp|FBAN|FBAV|Instagram|Telegram|Messenger|Snapchat|TikTok/i.test(ua);
+  if (dentroDeApp) return '<ol><li>Tocá el menú <b>⋮</b> o <b>Compartir</b> de la app donde estás.</li><li>Elegí <b>Abrir en Chrome</b> (en iPhone, <b>Abrir en Safari</b>).</li><li>Volvé a abrir esta app desde el ícono y tocá <b>Instalar</b>.</li></ol>';
+  if (ios) return '<ol><li>Tocá el botón de <b>Compartir</b> (cuadrado con flecha hacia arriba).</li><li>Deslizá y elegí <b>Agregar a pantalla de inicio</b>.</li><li>Confirmá con <b>Agregar</b>. Ya vas a tener el ícono.</li></ol>';
+  return '<ol><li>Tocá el menú <b>⋮</b> de Chrome (arriba a la derecha).</li><li>Elegí <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li><li>Confirmá con <b>Instalar</b>. Buscá el ícono en la pantalla.</li></ol>';
+}
+function mostrarPasos() {
+  $('pasosInstalar').innerHTML = pasosSegunNavegador();
+  $('modalInstalar').hidden = false;
+}
+$('btnCerrarInstalar').addEventListener('click', () => { $('modalInstalar').hidden = true; });
+$('modalInstalar').addEventListener('click', e => { if (e.target === $('modalInstalar')) $('modalInstalar').hidden = true; });
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  promptInstalar = e;
+  $('estadoInstalar').textContent = 'Tu navegador ya puede instalarla. Tocá el botón para confirmar.';
+});
+$('btnInstalar').addEventListener('click', async () => {
+  if (yaInstalada()) { aviso('La app ya está instalada ✅'); return; }
+  if (promptInstalar) {
+    try {
+      await promptInstalar.prompt();
+      const r = await promptInstalar.userChoice;
+      if (r && r.outcome === 'accepted') { aviso('App instalada ✅'); $('estadoInstalar').textContent = 'Instalada. Buscá el ícono en la pantalla.'; }
+      promptInstalar = null;
+      return;
+    } catch (err) { /* si falla, mostramos los pasos */ }
+  }
+  mostrarPasos();
+});
+if (yaInstalada()) $('estadoInstalar').textContent = 'Ya está instalada en este dispositivo ✅';
+
 function ir(a) {
   document.querySelectorAll('.seccion').forEach(s => s.classList.toggle('activa', s.id === a));
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('activo', b.dataset.ir === a));
