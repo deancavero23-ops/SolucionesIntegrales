@@ -1,0 +1,89 @@
+# Compila el APK instalable de Soluciones Integrales (TWA de la PWA) y lo publica en una Release.
+# Igual esquema que Silvia OBD2 / Lumen: GitHub Actions con Java 17 + Android SDK + Bubblewrap.
+
+name: Compilar APK Soluciones Integrales
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar el SDK de Android preinstalado
+        run: |
+          mkdir -p "$ANDROID_HOME/bin"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          if [ -z "$SDKMANAGER" ]; then echo "No se encontró sdkmanager"; exit 1; fi
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.1.0"
+
+      - name: Instalar Bubblewrap
+        run: npm install -g @bubblewrap/cli@1.27.0
+
+      - name: Configurar Bubblewrap
+        run: |
+          mkdir -p "$HOME/.bubblewrap"
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.bubblewrap/config.json"
+          cat "$HOME/.bubblewrap/config.json"
+
+      - name: Crear clave de firma
+        working-directory: android
+        run: |
+          keytool -genkeypair -v -keystore si.keystore -alias si \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass si2026 -keypass si2026 \
+            -dname "CN=Soluciones Integrales, OU=SI, O=Soluciones Integrales, L=Catamarca, ST=Catamarca, C=AR"
+
+      - name: Hacer ejecutable el wrapper de Gradle
+        working-directory: android
+        run: chmod +x gradlew
+
+      - name: Compilar APK firmado
+        working-directory: android
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: si2026
+          BUBBLEWRAP_KEY_PASSWORD: si2026
+        run: bubblewrap build --manifest=twa-manifest.json --skipPwaValidation
+
+      - name: Preparar el APK y su huella
+        working-directory: android
+        run: |
+          cp app-release-signed.apk SolucionesIntegrales-1.0.0.apk
+          sha256sum SolucionesIntegrales-1.0.0.apk > SHA256-APK.txt
+          cat SHA256-APK.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolucionesIntegrales-apk
+          path: |
+            android/SolucionesIntegrales-1.0.0.apk
+            android/SHA256-APK.txt
+
+      - name: Publicar APK en la Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            android/SolucionesIntegrales-1.0.0.apk
+            android/SHA256-APK.txt
