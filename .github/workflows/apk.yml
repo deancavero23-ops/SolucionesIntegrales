@@ -64,7 +64,8 @@ jobs:
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: si2026
           BUBBLEWRAP_KEY_PASSWORD: si2026
-        run: bubblewrap build --manifest=twa-manifest.json --skipPwaValidation
+        # El proyecto se generó desde otra PWA: aceptamos la regeneración automática.
+        run: yes | bubblewrap build --manifest=twa-manifest.json --skipPwaValidation
 
       - name: Preparar el APK y su huella
         working-directory: android
