@@ -1,0 +1,44 @@
+[
+  {
+    "nombre": "Tarjeta 01",
+    "archivo": "tarjeta-01.png",
+    "url": "https://raw.githubusercontent.com/deancavero23-ops/SolucionesIntegrales-contenido/main/tarjeta-01.png",
+    "texto": "Mantenimiento y reparación de lavarropas, aires y electrodomésticos en general. También computadoras, electricidad, plomería y construcción. ¿A domicilio o en el taller? Escribinos: 387 327 3401. #SolucionesIntegrales"
+  },
+  {
+    "nombre": "Propaganda 2",
+    "archivo": "tarjeta-02-propaganda.png",
+    "url": "https://raw.githubusercontent.com/deancavero23-ops/SolucionesIntegrales-contenido/main/tarjeta-02-propaganda.png",
+    "texto": "Soluciones Integrales · Servicio técnico y construcción. Trabajamos a domicilio o en el taller. Consultanos al 387 327 3401. #SolucionesIntegrales"
+  },
+  {
+    "nombre": "Servicios integrales",
+    "archivo": "tarjeta-03-servicios.png",
+    "url": "https://raw.githubusercontent.com/deancavero23-ops/SolucionesIntegrales-contenido/main/tarjeta-03-servicios.png",
+    "texto": "Lavarropas, aires acondicionados, electrodomésticos, computadoras, aire de auto, electricidad, plomería y construcción. Soluciones Integrales · 387 327 3401. #SolucionesIntegrales"
+  },
+  {
+    "nombre": "Tarjeta 04",
+    "archivo": "tarjeta-04.jpg",
+    "url": "https://raw.githubusercontent.com/deancavero23-ops/SolucionesIntegrales-contenido/main/tarjeta-04.jpg",
+    "texto": "Tu servicio técnico integral, cerca tuyo. Presupuesto sin compromiso. Soluciones Integrales · 387 327 3401. #SolucionesIntegrales"
+  },
+  {
+    "nombre": "Tarjeta 05",
+    "archivo": "tarjeta-05.jpeg",
+    "url": "https://raw.githubusercontent.com/deancavero23-ops/SolucionesIntegrales-contenido/main/tarjeta-05.jpeg",
+    "texto": "¿El servicio lo querés a domicilio o lo traés al taller? Vos elegís. Soluciones Integrales · 387 327 3401. #SolucionesIntegrales"
+  },
+  {
+    "nombre": "Tarjeta 06",
+    "archivo": "tarjeta-06.jpg",
+    "url": "https://raw.githubusercontent.com/deancavero23-ops/SolucionesIntegrales-contenido/main/tarjeta-06.jpg",
+    "texto": "Reparaciones con garantía y recomendaciones claras. Soluciones Integrales · 387 327 3401. #SolucionesIntegrales"
+  },
+  {
+    "nombre": "Tarjeta 07",
+    "archivo": "tarjeta-07.png",
+    "url": "https://raw.githubusercontent.com/deancavero23-ops/SolucionesIntegrales-contenido/main/tarjeta-07.png",
+    "texto": "Aire acondicionado, electrodomésticos y mucho más. Soluciones Integrales te acompaña. 387 327 3401. #SolucionesIntegrales"
+  }
+]

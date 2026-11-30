@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f07010">
+<title>Demo de publicación · Soluciones Integrales</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--n:#f07010;--k:#1a1a1a;--b:#fff;--g:#dcdcdc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f4f4;color:var(--k)}
+header{background:var(--n);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{width:46px;height:46px;background:#fff;border-radius:10px;object-fit:contain;padding:3px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;font-size:13px;opacity:.95}
+.badge{background:var(--k);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:.5px}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.barra{background:#fff;border:2px solid var(--g);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{background:var(--k);color:#fff;border:0;border-radius:9px;padding:10px 15px;font-size:15px;font-weight:700;cursor:pointer}
+button.principal{background:var(--n)}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{padding:9px;border:2px solid var(--g);border-radius:9px;font-size:15px}
+.progreso{flex:1;min-width:140px;height:12px;background:#eee;border-radius:8px;overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--n);transition:width .4s}
+.reloj{font-weight:800;font-variant-numeric:tabular-nums}
+.rejilla{display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media(max-width:860px){.rejilla{grid-template-columns:1fr}}
+.caja{background:#fff;border:2px solid var(--g);border-radius:14px;padding:16px;margin-bottom:16px}
+.caja h2{margin:0 0 12px;color:var(--n);font-size:18px}
+.calendario{display:flex;flex-direction:column;gap:8px}
+.dia{border:2px solid var(--g);border-radius:10px;padding:10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;background:#fafafa}
+.dia.activo{border-color:var(--n);background:#fff2e6;font-weight:800}
+.dia.hecho{opacity:.55}
+.vista-tarjeta{text-align:center}
+.vista-tarjeta img{max-width:100%;max-height:430px;border-radius:12px;border:2px solid var(--g);object-fit:contain;background:#fafafa}
+.vista-tarjeta p{font-size:14px;color:#555;margin:10px 0 0}
+.plataformas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:560px){.plataformas{grid-template-columns:1fr}}
+.plat{border:2px solid var(--g);border-radius:14px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
+.plat.activa{transform:translateY(-4px);box-shadow:0 8px 22px rgba(240,112,16,.28);border-color:var(--n)}
+.plat .cabecera{color:#fff;padding:9px 12px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
+.plat .cuerpo{padding:10px;min-height:190px;position:relative;background:#fafafa}
+.plat img{width:100%;height:150px;object-fit:cover;border-radius:8px;display:block;filter:grayscale(.6);transition:filter .3s}
+.plat.publicado img{filter:none}
+.estado{padding:7px 10px;font-size:13px;font-weight:800;text-align:center;background:#eee;color:#666}
+.estado.preparando{background:#fff2e6;color:var(--n)}
+.estado.publicando{background:#fff0d8;color:var(--n)}
+.estado.publicado{background:var(--k);color:#fff}
+.estado.reintentando{background:#ffe9e6;color:#b3261e}
+.espiral{display:none}
+.plat.publicando .espiral{display:inline-block;animation:girar 1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.burbuja{background:#fff;border:1px solid var(--g);border-radius:8px;padding:7px;margin-top:7px;font-size:12px}
+.log{font-family:Consolas,monospace;font-size:13px;line-height:1.6;max-height:230px;overflow:auto;background:#1a1a1a;color:#f2f2f2;border-radius:10px;padding:12px}
+.log .ok{color:#7ee0a1}.log .aviso{color:#ffb066}.log .info{color:#9fd0ff}
+.nota{font-size:13px;color:#666;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Logo">
+  <div><h1>Demo automática de publicación</h1><p>Soluciones Integrales · 387 327 3401</p></div>
+  <span class="badge">SOLO SIMULACIÓN · NO PUBLICA DE VERDAD</span>
+</header>
+<main>
+  <div class="barra">
+    <button class="principal" id="btnIniciar">▶ Iniciar demo</button>
+    <button id="btnPausar" disabled>⏸ Pausar</button>
+    <button id="btnReiniciar">🔄 Reiniciar</button>
+    <label class="nota">Velocidad</label>
+    <select id="velocidad"><option value="2">Lenta</option><option value="1" selected>Normal</option><option value="0.5">Rápida</option></select>
+    <div class="progreso"><i id="barra"></i></div>
+    <span class="reloj" id="reloj">0%</span>
+  </div>
+
+  <div class="rejilla">
+    <div>
+      <div class="caja">
+        <h2>Calendario (cada 2 días)</h2>
+        <div class="calendario" id="calendario"></div>
+      </div>
+      <div class="caja">
+        <h2>Bitácora de la demo</h2>
+        <div class="log" id="log">Listo. Presioná «Iniciar demo» para ver el recorrido completo.</div>
+      </div>
+    </div>
+    <div>
+      <div class="caja">
+        <h2>Tarjeta que se está publicando</h2>
+        <div class="vista-tarjeta">
+          <img id="tarjeta" src="contenido/tarjeta-01.png" alt="Tarjeta">
+          <p id="pieTarjeta">Tarjeta 01</p>
+        </div>
+      </div>
+      <div class="caja">
+        <h2>Redes sociales (vista simulada)</h2>
+        <div class="plataformas" id="plataformas"></div>
+        <p class="nota">Las pantallas son una recreación visual. No se hace ninguna llamada a WhatsApp, Instagram, Facebook ni TikTok. La publicación real requiere las APIs oficiales y cuentas Business.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+'use strict';
+const TARJETAS = [
+  { archivo:'contenido/tarjeta-01.png', nombre:'Tarjeta 01' },
+  { archivo:'contenido/tarjeta-02-propaganda.png', nombre:'Propaganda 2' },
+  { archivo:'contenido/tarjeta-03-servicios.png', nombre:'Servicios integrales' },
+  { archivo:'contenido/tarjeta-04.jpg', nombre:'Tarjeta 04' },
+  { archivo:'contenido/tarjeta-05.jpeg', nombre:'Tarjeta 05' },
+  { archivo:'contenido/tarjeta-06.jpg', nombre:'Tarjeta 06' },
+  { archivo:'contenido/tarjeta-07.png', nombre:'Tarjeta 07' }
+];
+const REDES = [
+  { id:'whatsapp', nombre:'WhatsApp', color:'#128C7E', ico:'💬', sello:'Estado + grupo' },
+  { id:'instagram', nombre:'Instagram', color:'#C13584', ico:'📸', sello:'Feed + historias' },
+  { id:'facebook', nombre:'Facebook', color:'#1877F2', ico:'👥', sello:'Página' },
+  { id:'tiktok', nombre:'TikTok', color:'#111111', ico:'🎵', sello:'Video' }
+];
+const $ = id => document.getElementById(id);
+let corriendo=false, detener=false, ciclo=0, velocidad=1;
+
+function fechaMasDias(dias){
+  const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+dias);
+  return d.toLocaleDateString('es-AR',{day:'2-digit',month:'short'});
+}
+function construir(){
+  const c=$('calendario'); c.innerHTML='';
+  for(let i=0;i<4;i++){
+    const d=document.createElement('div'); d.className='dia'; d.id='dia'+i;
+    d.innerHTML='<span>'+fechaMasDias(i*2)+'</span><span class="dia-estado">Pendiente</span>';
+    c.appendChild(d);
+  }
+  const p=$('plataformas'); p.innerHTML='';
+  REDES.forEach(r=>{
+    const d=document.createElement('div'); d.className='plat'; d.id='plat-'+r.id;
+    d.innerHTML='<div class="cabecera" style="background:'+r.color+'"><span>'+r.ico+' '+r.nombre+'</span><span>'+r.sello+'</span></div>'+
+      '<div class="cuerpo"><img src="'+TARJETAS[0].archivo+'" alt=""><div class="burbuja">Soluciones Integrales · 387 327 3401</div></div>'+
+      '<div class="estado" id="est-'+r.id+'">En espera</div>';
+    p.appendChild(d);
+  });
+}
+function escribir(texto,clase){
+  const l=$('log');
+  const linea=document.createElement('div');
+  linea.className=clase||'info';
+  linea.textContent=new Date().toLocaleTimeString('es-AR')+' · '+texto;
+  l.appendChild(linea); l.scrollTop=l.scrollHeight;
+}
+async function dormir(ms){
+  let restante=ms/velocidad;
+  while(restante>0){
+    if(detener) throw new Error('detenido');
+    if(!corriendo){ await new Promise(r=>setTimeout(r,120)); continue; }
+    const paso=Math.min(100,restante);
+    await new Promise(r=>setTimeout(r,paso));
+    restante-=paso;
+  }
+  if(detener) throw new Error('detenido');
+}
+function ponerEstado(red,txt,clase){
+  const e=$('est-'+red); e.textContent=txt; e.className='estado '+(clase||'');
+  $('plat-'+red).className='plat '+(clase==='publicando'||clase==='preparando'||clase==='reintentando'?'activa ':'')+(clase==='publicado'?'publicado':'');
+}
+function progreso(pct){ $('barra').style.width=pct+'%'; $('reloj').textContent=Math.round(pct)+'%'; }
+
+async function campana(){
+  const i=ciclo % TARJETAS.length;
+  const tarjeta=TARJETAS[i];
+  const franja=ciclo % 4;
+  $('tarjeta').src=tarjeta.archivo;
+  $('pieTarjeta').textContent=tarjeta.nombre+' · publicación del '+fechaMasDias(franja*2);
+  document.querySelectorAll('.dia').forEach((d,n)=>{
+    d.className='dia'+(n===franja?' activo':n<franja?' hecho':'');
+    d.querySelector('.dia-estado').textContent=n<franja?'Publicado':n===franja?'Publicando…':'Pendiente';
+  });
+  document.querySelectorAll('.plat img').forEach(img=>img.src=tarjeta.archivo);
+  REDES.forEach(r=>ponerEstado(r.id,'En cola',''));
+  escribir('▶ Campaña '+fechaMasDias(franja*2)+' con '+tarjeta.nombre,'info');
+  await dormir(700);
+
+  for(let n=0;n<REDES.length;n++){
+    const r=REDES[n];
+    ponerEstado(r.id,'Preparando…','preparando');
+    escribir(r.nombre+': preparando imagen y texto','info');
+    await dormir(900);
+    ponerEstado(r.id,'Publicando… <span class="espiral">↻</span>','publicando');
+    $('est-'+r.id).innerHTML='Publicando… <span class="espiral">↻</span>';
+    escribir(r.nombre+': enviando a la API oficial (simulada)','info');
+    await dormir(1200);
+    if(r.id==='tiktok' && ciclo===0){
+      ponerEstado(r.id,'Reintentando…','reintentando');
+      escribir(r.nombre+': error de red temporal → reintento automático','aviso');
+      await dormir(1000);
+    }
+    ponerEstado(r.id,'✅ Publicado','publicado');
+    escribir(r.nombre+': publicado correctamente','ok');
+    progreso(((n+1)/REDES.length)*100);
+    await dormir(450);
+  }
+  escribir('✅ Campaña completada. Próxima en 2 días.','ok');
+  await dormir(1600);
+  ciclo++;
+}
+
+$('btnIniciar').addEventListener('click',()=>{
+  if(corriendo) return;
+  corriendo=true; detener=false;
+  $('btnIniciar').disabled=true; $('btnPausar').disabled=false; $('btnPausar').textContent='⏸ Pausar';
+  escribir('Demo iniciada','info');
+  (async()=>{
+    try{ while(!detener){ await campana(); } }
+    catch(e){ if(e.message!=='detenido') escribir('Error en la demo: '+e.message,'aviso'); }
+  })();
+});
+$('btnPausar').addEventListener('click',()=>{
+  corriendo=!corriendo;
+  $('btnPausar').textContent=corriendo?'⏸ Pausar':'▶ Continuar';
+  escribir(corriendo?'Demo reanudada':'Demo pausada','aviso');
+});
+$('btnReiniciar').addEventListener('click',()=>{
+  detener=true; corriendo=false; ciclo=0;
+  $('btnIniciar').disabled=false; $('btnPausar').disabled=true; $('btnPausar').textContent='⏸ Pausar';
+  construir(); progreso(0);
+  $('log').innerHTML='Demo reiniciada. Presioná «Iniciar demo».';
+});
+$('velocidad').addEventListener('change',e=>{ velocidad=parseFloat(e.target.value)||1; });
+
+construir();
+</script>
+</body>
+</html>

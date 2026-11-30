@@ -1,0 +1,56 @@
+:root{--naranja:#f07010;--negro:#1a1a1a;--claro:#f28c28;--rojo:#b3261e;--fondo:#ffffff;--borde:#dcdcdc;--texto:#1a1a1a}
+/* Alias internos: azul=naranja, verde=negro (identidad Soluciones Integrales) */
+:root{--azul:var(--naranja);--verde:var(--negro);--ambar:var(--claro)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--fondo);color:var(--texto);font-family:Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:14px 16px 12px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+header .marca{display:flex;align-items:center;gap:10px}
+header .logo{width:46px;height:46px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+header .logo img{width:100%;height:100%;object-fit:contain;display:block}
+header h1{font-size:18px;margin:0}
+header p{margin:2px 0 0;font-size:12px;opacity:.85}
+main{padding:14px 14px 90px;max-width:720px;margin:0 auto}
+.seccion{display:none}
+.seccion.activa{display:block}
+.tarjeta{background:#fff;border:2px solid var(--borde);border-radius:14px;padding:15px;margin-bottom:14px}
+.tarjeta h2{margin:0 0 10px;color:var(--azul);font-size:19px}
+.tarjeta h3{margin:14px 0 6px;color:var(--verde);font-size:16px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border:0;border-radius:10px;background:var(--azul);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0;text-decoration:none}
+.boton.verde{background:var(--verde)}
+.boton.ambar{background:var(--claro);color:var(--negro)}
+.boton.gris{background:#5b6b78}
+.boton:active{transform:scale(.98)}
+.boton.ancho{width:100%}
+.boton.pequeno{min-height:40px;font-size:14px;padding:8px 12px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.estado{padding:12px;border-radius:10px;font-size:15px;font-weight:700;text-align:center;margin-bottom:10px}
+.estado.ok{background:#fff2e6;color:var(--negro);border:1px solid #f5c99a}
+.estado.alerta{background:#fff4e5;color:var(--naranja);border:1px solid #f0d0a8}
+.estado.info{background:#f2f2f2;color:var(--negro);border:1px solid #dcdcdc}
+.grande{font-size:30px;font-weight:800;color:var(--azul);text-align:center;display:block;margin:6px 0}
+.etiqueta{font-size:13px;color:#5b6b78;display:block;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:2px solid var(--borde);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--verde)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tarjeta-imagen{background:#fff;border:2px solid var(--borde);border-radius:12px;overflow:hidden}
+.tarjeta-imagen img{width:100%;height:200px;object-fit:cover;display:block;background:#eef3f7}
+.tarjeta-imagen .cuerpo{padding:10px}
+.tarjeta-imagen .n {font-weight:700;font-size:14px;margin-bottom:6px}
+.mensaje{background:#eef3f7;border-radius:12px;padding:12px;margin:8px 0;font-size:15px;white-space:pre-wrap}
+.respuesta{background:#fff4e8;border-radius:12px;padding:12px;margin:8px 0;font-size:15px;white-space:pre-wrap;border-left:4px solid var(--naranja)}
+.opciones{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{padding:8px 12px;border:2px solid var(--borde);border-radius:20px;background:#fff;font-size:14px;cursor:pointer}
+.chip.activo{background:var(--verde);color:#fff;border-color:var(--verde)}
+.aviso{font-size:13px;color:#5b6b78;line-height:1.45;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-top:2px solid var(--borde);display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;padding:6px 2px;font-size:11px;color:#5b6b78;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .ico{font-size:22px;line-height:1}
+nav button.activo{color:var(--verde);font-weight:800}
+.flotante-wa{position:fixed;right:14px;bottom:82px;z-index:12;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+header p a{color:#fff;text-decoration:underline}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#16232e;color:#fff;padding:12px 18px;border-radius:24px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90%;text-align:center}
+#toast.visible{opacity:1}
+#informePDF{display:none}
+@media print{#informePDF{display:block!important;position:static}body>*:not(#informePDF){display:none!important}header,nav,#toast{display:none!important}#informePDF{padding:10mm}}
+@media(min-width:600px){main{padding-bottom:100px}}

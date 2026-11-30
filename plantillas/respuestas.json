@@ -1,0 +1,10 @@
+{
+  "saludo": "¡Hola! Gracias por escribir a Soluciones Integrales 👋 ¿En qué te podemos ayudar hoy?",
+  "preguntarModalidad": "¿Querés que el servicio sea a domicilio o lo traés a nuestro taller?",
+  "confirmacionDomicilio": "Perfecto. ¿Podés pasarme la dirección y un horario que te venga bien? Coordinamos la visita.",
+  "confirmacionTaller": "Listo. ¿Podés traer el equipo al taller? Te pasamos la dirección y horario de atención.",
+  "presupuesto": "Para darte un presupuesto necesito el tipo de equipo, la falla y si es a domicilio o taller.",
+  "fueraHorario": "Ahora estamos fuera del horario de atención. Dejá tu consulta y te respondemos al abrir. Gracias.",
+  "derivarHumano": "Voy a pasar tu consulta a una persona del equipo para que te atienda 👍",
+  "despedida": "¡Gracias por confiar en Soluciones Integrales!"
+}

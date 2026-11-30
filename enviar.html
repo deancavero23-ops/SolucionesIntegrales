@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enviar tarjetas al celular · Soluciones Integrales</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#ffffff;color:#1a1a1a}
+header{background:#f07010;color:#fff;padding:22px 30px}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:1000px;margin:0 auto;padding:24px}
+.caja{background:#fff;border:2px solid #cfd9e2;border-radius:14px;padding:20px;margin-bottom:18px}
+.caja h2{margin:0 0 12px;color:#f07010}
+.flex{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.qr{text-align:center;min-width:220px}
+.qr img{width:220px;height:220px;border:1px solid #cfd9e2;border-radius:10px}
+.url{font-family:Consolas,monospace;background:#eef3f7;padding:10px;border-radius:8px;word-break:break-all;font-size:14px}
+input[type=file]{font-size:16px;padding:10px;border:2px dashed #cfd9e2;border-radius:10px;width:100%}
+button{background:#1a1a1a;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}
+button:disabled{background:#9aa7b0}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lista figure{margin:0;border:2px solid #cfd9e2;border-radius:12px;overflow:hidden;background:#fff}
+.lista img{width:100%;height:180px;object-fit:cover}
+.lista figcaption{padding:8px;font-size:13px}
+.aviso{color:#5b6b78;font-size:14px;line-height:1.5}
+#estado{font-weight:700;color:#1a1a1a;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>Soluciones Integrales</h1><p>Pasar tarjetas al celular por Wi-Fi, sin Bluetooth y sin nube</p></header>
+<main>
+  <div class="caja">
+    <h2>1) Abrí la app en el celular</h2>
+    <div class="flex">
+      <div class="qr"><img id="qr" src="/qr.png" alt="QR de la app"><p>Escaneá con la cámara del celular</p></div>
+      <div style="flex:1;min-width:260px">
+        <p class="aviso">Si el QR no aparece, escribí esta dirección en el Chrome del celular (estando en la misma Wi-Fi):</p>
+        <div class="url" id="url">Cargando…</div>
+        <p class="aviso">Después en Chrome: menú ⋮ → <b>Agregar a pantalla de inicio</b>. Queda instalada y funciona sin internet.</p>
+        <button id="regenerar">🔄 Regenerar QR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="caja">
+    <h2>2) Cargá las tarjetas desde la PC</h2>
+    <input type="file" id="archivos" accept="image/png,image/jpeg,image/webp" multiple>
+    <button id="subir">⬆️ Enviar al celular</button>
+    <div id="estado"></div>
+    <p class="aviso">Las imágenes se guardan dentro de la carpeta del proyecto y el celular las ve al instante. Podés mandar varias a la vez.</p>
+  </div>
+
+  <div class="caja">
+    <h2>Tarjetas ya disponibles</h2>
+    <div class="lista" id="lista"></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let info = { url: '', ip: '' };
+
+async function cargar() {
+  try {
+    info = await (await fetch('/api/info')).json();
+    $('url').textContent = info.url;
+    const r = await fetch('/api/tarjetas');
+    const tarjetas = await r.json();
+    $('lista').innerHTML = tarjetas.map(t =>
+      '<figure><img src="/' + t.archivo + '" alt="' + t.nombre + '"><figcaption>' + t.nombre + '</figcaption></figure>'
+    ).join('') || '<p class="aviso">Todavía no hay tarjetas.</p>';
+  } catch (e) { $('estado').textContent = 'Error: ' + e.message; }
+}
+
+$('subir').addEventListener('click', async () => {
+  const files = Array.from($('archivos').files);
+  if (!files.length) { $('estado').textContent = 'Elegí al menos una imagen.'; return; }
+  $('subir').disabled = true;
+  for (const f of files) {
+    $('estado').textContent = 'Enviando ' + f.name + '…';
+    try {
+      const datos = await new Promise((res, rej) => {
+        const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(f);
+      });
+      const r = await fetch('/api/subir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: f.name, datos }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'Error al subir');
+    } catch (e) { $('estado').textContent = 'Fallo con ' + f.name + ': ' + e.message; break; }
+  }
+  $('subir').disabled = false;
+  $('estado').textContent = 'Listo ✅ ' + files.length + ' imagen(es) enviadas.';
+  $('archivos').value = '';
+  cargar();
+});
+
+$('regenerar').addEventListener('click', async () => {
+  const u = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=16&data=' + encodeURIComponent(info.url);
+  try {
+    const r = await fetch(u); const b = await r.blob();
+    const fd = new FormData(); fd.append('qr', await b.arrayBuffer());
+    $('qr').src = u + '&t=' + Date.now();
+    $('estado').textContent = 'QR actualizado.';
+  } catch (e) { $('estado').textContent = 'No se pudo regenerar el QR: ' + e.message; }
+});
+
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+RESPUESTAS RÁPIDAS · SOLUCIONES INTEGRALES
+Teléfono: 387 327 3401
+
+Cómo cargarlas en WhatsApp Business:
+Ajustes → Herramientas para empresas → Respuestas rápidas → Agregar
+(escribí el atajo entre corchetes y pegás el texto)
+
+------------------------------------------------------------
+[saludo]
+¡Hola! Gracias por escribir a Soluciones Integrales 👋 ¿En qué te podemos ayudar hoy? ¿El servicio lo querés a domicilio o lo traés al taller?
+
+[domicilio]
+Perfecto. ¿Podés pasarme la dirección y un horario que te venga bien? Coordinamos la visita. Presupuesto sin compromiso.
+
+[taller]
+Listo. ¿Podés traer el equipo al taller? Te pasamos la dirección y el horario de atención. Antes de venir, avisanos qué equipo es y la falla.
+
+[presupuesto]
+Para darte un presupuesto necesito tres datos: tipo de equipo, la falla y si lo querés a domicilio o en el taller. Con eso te decimos el costo.
+
+[horarios]
+Atendemos de lunes a viernes de 09:00 a 18:00. Si escribís fuera de ese horario, te respondemos al abrir. Gracias.
+
+[garantia]
+Los trabajos tienen garantía. Al terminar te entregamos un informe con diagnóstico, trabajos realizados, repuestos y recomendaciones.
+
+[contacto]
+Soluciones Integrales · 387 327 3401. Hacemos lavarropas, aires, electrodomésticos, computadoras, aire de auto, electricidad, plomería y construcción.
+
+[diagnostico]
+¿Cómo empezó la falla? ¿Hace ruido, no enciende o no cumple su función? Con eso ya podemos orientarte y estimar el presupuesto.
+
+[derivar]
+Voy a pasar tu consulta a una persona del equipo para que te atienda 👍 En breve te respondemos.
+
+[despedida]
+¡Gracias por confiar en Soluciones Integrales! Quedamos a disposición. 387 327 3401.
+
+[mensaje-ausente]
+¡Hola! Gracias por escribir a Soluciones Integrales 👋 ¿El servicio lo querés a domicilio o lo traés al taller? Hacemos lavarropas, aires, electrodomésticos, computadoras, electricidad, plomería y construcción. Presupuesto sin compromiso. Te respondemos al 387 327 3401.

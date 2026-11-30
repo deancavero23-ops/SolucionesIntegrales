@@ -1,0 +1,16 @@
+{
+  "name": "Soluciones Integrales",
+  "short_name": "Soluciones SI",
+  "description": "App de gestión para Soluciones Integrales: publicaciones, respuestas e informes de reparación.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#f07010",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

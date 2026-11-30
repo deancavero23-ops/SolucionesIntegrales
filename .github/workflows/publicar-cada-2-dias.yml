@@ -1,0 +1,31 @@
+name: Publicar cada 2 días · Soluciones Integrales
+
+on:
+  schedule:
+    # Días 1, 3, 5... a las 09:00 (hora UTC). Ajustar según tu zona.
+    - cron: '0 12 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Publicar en Facebook e Instagram
+        run: node scripts/publicar-meta.js
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          IG_ID: ${{ secrets.IG_ID }}
+          MODO: real
+
+      - name: Registrar resultado
+        if: always()
+        run: echo "Ejecución finalizada el $(date -u +%Y-%m-%dT%H:%M:%SZ)"

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe de reparación · Soluciones Integrales</title>
+<style>
+  body { font-family:Segoe UI,Arial,sans-serif; color:#16232e; margin:0; padding:32px; }
+  header { border-bottom:4px solid #f07010; padding-bottom:12px; margin-bottom:20px; }
+  h1 { margin:0; color:#f07010; font-size:26px; }
+  .datos { display:grid; grid-template-columns:1fr 1fr; gap:8px 24px; margin-bottom:20px; }
+  .campo { border-bottom:1px solid #cfd9e2; padding:6px 0; }
+  .etiqueta { font-size:12px; color:#666; }
+  .valor { font-size:16px; font-weight:700; }
+  section { margin-bottom:18px; }
+  h2 { font-size:18px; color:#1a1a1a; margin:0 0 6px; }
+  p { line-height:1.5; }
+  footer { margin-top:28px; border-top:1px solid #cfd9e2; padding-top:12px; font-size:13px; color:#666; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Soluciones Integrales</h1>
+  <p>Informe de reparación · Tel. 387 327 3401</p>
+</header>
+
+<div class="datos">
+  <div class="campo"><div class="etiqueta">Nº de informe</div><div class="valor">{{numero}}</div></div>
+  <div class="campo"><div class="etiqueta">Fecha</div><div class="valor">{{fecha}}</div></div>
+  <div class="campo"><div class="etiqueta">Cliente</div><div class="valor">{{cliente}}</div></div>
+  <div class="campo"><div class="etiqueta">Teléfono</div><div class="valor">{{telefono}}</div></div>
+  <div class="campo"><div class="etiqueta">Equipo</div><div class="valor">{{equipo}}</div></div>
+  <div class="campo"><div class="etiqueta">Modalidad</div><div class="valor">{{modalidad}}</div></div>
+</div>
+
+<section><h2>Diagnóstico</h2><p>{{diagnostico}}</p></section>
+<section><h2>Trabajos realizados</h2><p>{{trabajos}}</p></section>
+<section><h2>Repuestos utilizados</h2><p>{{repuestos}}</p></section>
+<section><h2>Recomendaciones</h2><p>{{recomendaciones}}</p></section>
+<section><h2>Garantía</h2><p>{{garantia}}</p></section>
+
+<footer>Documento generado localmente. Soluciones Integrales · 387 327 3401.</footer>
+</body>
+</html>

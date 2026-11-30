@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f07010">
+<title>Demo de consulta · Soluciones Integrales</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--naranja:#f07010;--negro:#1a1a1a;--verde:#25d366;--fondo:#e5ddd5;--borde:#dcdcdc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--fondo);color:#1a1a1a}
+header{background:var(--naranja);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header img{width:38px;height:38px;border-radius:8px;background:#fff;object-fit:contain}
+header h1{font-size:17px;margin:0}
+header p{font-size:12px;margin:2px 0 0;opacity:.9}
+main{max-width:620px;margin:0 auto;padding:14px 12px 110px}
+.tarjeta{background:#fff;border:2px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
+.tarjeta h2{margin:0 0 8px;color:var(--naranja);font-size:18px}
+.aviso{font-size:13px;color:#5b6b78;line-height:1.45;margin:8px 0}
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 14px;border:0;border-radius:10px;background:var(--naranja);color:#fff;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+.boton.negro{background:var(--negro)}
+.boton.verde{background:var(--verde)}
+.boton.gris{background:#5b6b78}
+.boton.pequeno{min-height:38px;font-size:13px;padding:7px 10px}
+.boton:disabled{opacity:.5;cursor:default}
+.chip{padding:8px 12px;border:2px solid var(--borde);border-radius:20px;background:#fff;font-size:13px;cursor:pointer}
+.chip.activo{background:var(--negro);color:#fff;border-color:var(--negro)}
+.pantalla{background:#fff;border-radius:14px;overflow:hidden;border:2px solid var(--borde)}
+.barra-wa{background:#075e54;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:9px;font-size:14px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.barra-wa strong{display:block;font-size:14px}
+.barra-wa small{opacity:.8;font-size:11px}
+#chat{min-height:330px;max-height:430px;overflow-y:auto;padding:12px;background-image:radial-gradient(#d6ccc2 1px,transparent 1px);background-size:18px 18px}
+.msj{max-width:82%;padding:9px 12px;border-radius:12px;margin:7px 0;font-size:14px;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.12);white-space:pre-wrap}
+.msj.cliente{background:#fff;border-bottom-left-radius:3px;margin-right:auto}
+.msj.negocio{background:#dcf8c6;border-bottom-right-radius:3px;margin-left:auto}
+.msj.sistema{background:#fff3e0;color:#7a4b00;font-size:12px;text-align:center;border-radius:8px;max-width:100%;margin:8px auto}
+.msj.sugerida{background:#fff;border:2px dashed var(--naranja);margin-left:auto}
+.foto-msg{padding:0;overflow:hidden;width:76%}
+.foto-msg svg{width:100%;height:150px;display:block;background:#eef3f7}
+.foto-msg .pie-foto{padding:7px 10px;font-size:12px;color:#075e54;font-weight:700}
+.ubicacion-msg{padding:0;overflow:hidden;width:84%}
+.ubicacion-msg .mapa{width:100%;height:142px;display:block;background:#e9e6dc}
+.ubicacion-msg .pie{padding:8px 10px}
+.ubicacion-msg .titulo{font-size:12px;font-weight:800;color:#075e54}
+.ubicacion-msg .direccion{font-size:13px;margin-top:2px}
+.hora{display:block;font-size:10px;opacity:.6;text-align:right;margin-top:3px}
+.escribiendo{font-size:12px;color:#5b6b78;margin:6px 0;font-style:italic}
+.sugerencia{background:#fff4e8;border-left:4px solid var(--naranja);border-radius:10px;padding:10px;margin:10px 0;font-size:14px}
+.etiqueta{font-size:11px;font-weight:800;color:#a25300;letter-spacing:.4px}
+#barraProgreso{height:8px;background:#eee;border-radius:6px;overflow:hidden;margin:10px 0}
+#barraProgreso div{height:100%;width:0;background:var(--naranja);transition:width .3s}
+#estado{font-size:14px;font-weight:700;color:var(--negro);min-height:20px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#16232e;color:#fff;padding:11px 16px;border-radius:22px;font-size:13px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88%;text-align:center}
+#toast.visible{opacity:1}
+@media print{header,.tarjeta.controles,#toast{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Logo">
+  <div><h1>Demo de consulta</h1><p>Cliente → respuesta sugerida por la app</p></div>
+</header>
+
+<main>
+  <div class="tarjeta controles">
+    <h2>Elegí la consulta del cliente</h2>
+    <div class="opciones" id="escenarios">
+      <button class="chip activo" data-esc="lavarropas">Lavarropas</button>
+      <button class="chip" data-esc="aire">Aire acondicionado</button>
+      <button class="chip" data-esc="presupuesto">Presupuesto</button>
+      <button class="chip" data-esc="horarios">Horarios</button>
+    </div>
+    <div class="opciones">
+      <button class="boton" id="btnIniciar">▶ Iniciar demo</button>
+      <button class="boton gris pequeno" id="btnReiniciar">↺ Reiniciar</button>
+      <label class="aviso" style="margin:0;display:flex;align-items:center;gap:6px">Velocidad
+        <select id="velocidad" style="width:auto;padding:6px"><option value="1">Normal</option><option value="0.5">Rápida</option><option value="2">Lenta</option></select>
+      </label>
+    </div>
+    <div id="barraProgreso"><div></div></div>
+    <div id="estado">Listo. Elegí una consulta y tocá «Iniciar demo».</div>
+  </div>
+
+  <div class="pantalla">
+    <div class="barra-wa">
+      <div class="avatar">💬</div>
+      <div><strong>Soluciones Integrales</strong><small id="subtitulo">en línea · 387 327 3401</small></div>
+    </div>
+    <div id="chat"></div>
+  </div>
+
+  <div class="tarjeta" id="panelSugerencia" style="display:none">
+    <h2>Respuesta sugerida</h2>
+    <div class="sugerencia"><span class="etiqueta">LA APP SUGIERE · NO SE ENVÍA SOLA</span><div id="textoSugerido"></div></div>
+    <div class="opciones">
+      <button class="boton negro pequeno" id="btnCopiar">📋 Copiar</button>
+      <button class="boton verde pequeno" id="btnEnviar">✅ Simular envío</button>
+    </div>
+    <p class="aviso" id="notaEnvio">En la app real, la respuesta queda lista y la enviás vos.</p>
+  </div>
+
+  <p class="aviso"><b>Simulación visual.</b> No llama a WhatsApp ni a ninguna API. El cronograma, las respuestas y los globos son de demostración.</p>
+</main>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+const RESPUESTAS = {
+  domicilio: 'Perfecto. ¿Podés pasarme la dirección y un horario que te venga bien? Coordinamos la visita. Presupuesto sin compromiso.',
+  taller: 'Listo. ¿Podés traer el equipo al taller? Te pasamos la dirección y el horario de atención. Antes de venir, avisanos qué equipo es y la falla.',
+  presupuesto: 'Para darte un presupuesto necesito tres datos: tipo de equipo, la falla y si lo querés a domicilio o en el taller. Con eso te decimos el costo.',
+  horarios: 'Atendemos de lunes a viernes de 09:00 a 18:00. Si escribís fuera de ese horario, te respondemos al abrir. Gracias.',
+  cierre: '¡Gracias por confiar en Soluciones Integrales! Quedamos a disposición. 387 327 3401.'
+};
+const ESCENARIOS = {
+  lavarropas: {
+    mensajes: ['Hola, ¿hacen servicio de lavarropas?', 'Se me rompió y no centrifuga. ¿Vienen a domicilio?'],
+    palabra: 'domicilio', respuesta: 'domicilio',
+    ubicacion: { direccion: 'Av. Güemes 123, San Fernando, Catamarca', calle: 'Av. Güemes', detalle: 'A cualquier hora de la tarde' }
+  },
+  aire: {
+    mensajes: ['Buenas, tengo un aire split que no enfría', '¿Lo arreglan en casa o lo tengo que llevar?'],
+    palabra: 'domicilio', respuesta: 'domicilio',
+    ubicacion: { direccion: 'Barrio El Portezuelo, San Fernando, Catamarca', calle: 'Calle Los Nogales', detalle: 'Casa con portón negro, mañana por la mañana' }
+  },
+  presupuesto: {
+    mensajes: ['Hola, ¿cuánto cobran por revisar una heladera?', 'No sé todavía qué tiene, hace ruido nomás'],
+    palabra: 'presupuesto', respuesta: 'presupuesto',
+    ubicacion: { direccion: 'Av. República 780, Catamarca', calle: 'Av. República', detalle: 'Dejar la heladera en el domicilio' }
+  },
+  horarios: {
+    mensajes: ['Buenos días, ¿a qué hora atienden?', 'Trabajo de tarde, ¿podés ser después de las 6?'],
+    palabra: 'horarios', respuesta: 'horarios',
+    ubicacion: { direccion: 'Centro, San Fernando, Catamarca', calle: 'Plaza Central', detalle: 'Después de las 18:00 me viene bien' }
+  }
+};
+
+let escenario = 'lavarropas';
+let corriendo = false;
+let esperandoEnvio = false;
+const $ = id => document.getElementById(id);
+const chat = $('chat');
+const estado = $('estado');
+const barra = $('barraProgreso').firstElementChild;
+const panel = $('panelSugerencia');
+
+function aviso(t) {
+  const a = $('toast'); a.textContent = t; a.classList.add('visible');
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('visible'), 2600);
+}
+function hora() { return new Date().toLocaleTimeString('es-AR', {hour:'2-digit',minute:'2-digit'}); }
+function dormir(ms) { return new Promise(r => setTimeout(r, ms)); }
+function vel() { return parseFloat($('velocidad').value) || 1; }
+function pausa(ms) { return dormir(ms * vel()); }
+function progreso(p) { barra.style.width = p + '%'; }
+
+function agregar(clase, texto, extra) {
+  const d = document.createElement('div');
+  d.className = 'msj ' + clase;
+  d.textContent = texto + (extra ? '' : '');
+  const h = document.createElement('span'); h.className = 'hora'; h.textContent = hora();
+  d.appendChild(h);
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+function escribiendo(texto) {
+  const d = document.createElement('div'); d.className = 'escribiendo'; d.textContent = texto;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d;
+}
+function agregarFoto() {
+  const d=document.createElement('div'); d.className='msj cliente foto-msg';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 300 150'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  svg.innerHTML =
+    '<rect width="300" height="150" fill="#eef3f7"/>' +
+    '<rect x="95" y="14" width="110" height="130" rx="8" fill="#f7f7f7" stroke="#c8c8c8" stroke-width="2"/>' +
+    '<rect x="107" y="26" width="86" height="46" rx="5" fill="#dfe8ef" stroke="#b8c4cc"/>' +
+    '<circle cx="150" cy="49" r="17" fill="#f7f7f7" stroke="#aab6c0" stroke-width="4"/>' +
+    '<circle cx="150" cy="49" r="6" fill="#9fb0bd"/>' +
+    '<rect x="107" y="80" width="86" height="9" rx="4" fill="#3f4c57"/>' +
+    '<rect x="107" y="96" width="86" height="36" rx="5" fill="#e6e6e6" stroke="#c8c8c8"/>' +
+    '<circle cx="150" cy="114" r="11" fill="#cfd8de" stroke="#aab6c0"/>' +
+    '<text x="20" y="138" font-size="11" fill="#7a7568" font-family="Arial">Foto del equipo</text>';
+  const pie=document.createElement('div'); pie.className='pie-foto'; pie.textContent='📷 Foto del lavarropas';
+  const h=document.createElement('span'); h.className='hora'; h.textContent=hora();
+  pie.appendChild(h); d.appendChild(svg); d.appendChild(pie);
+  chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+}
+function agregarUbicacion(loc) {
+  const d = document.createElement('div');
+  d.className = 'msj cliente ubicacion-msg';
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'mapa');
+  svg.setAttribute('viewBox', '0 0 320 150');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.innerHTML =
+    '<rect width="320" height="150" fill="#e9e6dc"/>' +
+    '<g fill="#d9d5c8"><rect x="8" y="8" width="62" height="36" rx="3"/><rect x="92" y="8" width="88" height="36" rx="3"/>' +
+    '<rect x="202" y="8" width="110" height="36" rx="3"/><rect x="8" y="62" width="62" height="38" rx="3"/>' +
+    '<rect x="202" y="62" width="110" height="38" rx="3"/><rect x="8" y="118" width="90" height="26" rx="3"/>' +
+    '<rect x="120" y="118" width="80" height="26" rx="3"/><rect x="222" y="118" width="90" height="26" rx="3"/></g>' +
+    '<g stroke="#fff" stroke-width="9"><line x1="0" y1="52" x2="320" y2="52"/><line x1="0" y1="108" x2="320" y2="108"/>' +
+    '<line x1="78" y1="0" x2="78" y2="150"/><line x1="192" y1="0" x2="192" y2="150"/></g>' +
+    '<g stroke="#c5c0b2" stroke-width="1"><line x1="0" y1="52" x2="320" y2="52"/><line x1="0" y1="108" x2="320" y2="108"/>' +
+    '<line x1="78" y1="0" x2="78" y2="150"/><line x1="192" y1="0" x2="192" y2="150"/></g>' +
+    '<text x="12" y="24" font-size="11" fill="#7a7568" font-family="Arial">' + escTexto(loc.calle) + '</text>' +
+    '<path d="M160 34c-12 0-22 10-22 22 0 17 22 40 22 40s22-23 22-40c0-12-10-22-22-22z" fill="#25d366"/>' +
+    '<circle cx="160" cy="56" r="8" fill="#fff"/>';
+  const pie = document.createElement('div'); pie.className = 'pie';
+  const tit = document.createElement('div'); tit.className = 'titulo'; tit.textContent = '📍 Ubicación compartida';
+  const dir = document.createElement('div'); dir.className = 'direccion'; dir.textContent = loc.direccion;
+  const det = document.createElement('div'); det.className = 'aviso'; det.style.margin = '3px 0 0'; det.textContent = loc.detalle;
+  const h = document.createElement('span'); h.className = 'hora'; h.textContent = hora();
+  pie.appendChild(tit); pie.appendChild(dir); pie.appendChild(det); pie.appendChild(h);
+  d.appendChild(svg); d.appendChild(pie);
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+}
+function escTexto(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function reset() {
+  corriendo = false; esperandoEnvio = false;
+  chat.innerHTML = ''; panel.style.display = 'none';
+  progreso(0); estado.textContent = 'Listo. Tocá «Iniciar demo».';
+  $('btnIniciar').disabled = false;
+  $('btnEnviar').disabled = false;
+  $('notaEnvio').textContent = 'En la app real, la respuesta queda lista y la enviás vos.';
+}
+function activarChip() {
+  document.querySelectorAll('#escenarios .chip').forEach(c => c.classList.toggle('activo', c.dataset.esc === escenario));
+}
+document.querySelectorAll('#escenarios .chip').forEach(c => c.addEventListener('click', () => {
+  escenario = c.dataset.esc; activarChip(); reset();
+}));
+$('btnReiniciar').addEventListener('click', reset);
+$('btnCopiar').addEventListener('click', async () => {
+  const t = $('textoSugerido').textContent;
+  try { await navigator.clipboard.writeText(t); aviso('Respuesta copiada ✅'); }
+  catch(e) { aviso('Copiá el texto del recuadro'); }
+});
+$('btnEnviar').addEventListener('click', () => { if (esperandoEnvio) continuar(); });
+
+async function continuar() {
+  if (!esperandoEnvio) return;
+  esperandoEnvio = false;
+  $('btnEnviar').disabled = true;
+  panel.style.display = 'none';
+  const e = ESCENARIOS[escenario];
+  const b = agregar('negocio', $('textoSugerido').textContent);
+  setTimeout(() => { b.style.borderColor = '#4caf50'; }, 400);
+  $('notaEnvio').textContent = '✅ Enviado de forma simulada (vos tocaste el botón).';
+  aviso('Mensaje enviado (simulado) ✅');
+  progreso(70); estado.textContent = 'El cliente responde…';
+
+  const t1 = escribiendo('el cliente está compartiendo su ubicación…');
+  await pausa(1400); t1.remove();
+  agregarUbicacion(e.ubicacion);
+  progreso(82); estado.textContent = 'La app prepara el cierre…';
+  const t2 = escribiendo('la app sugiere una respuesta…');
+  await pausa(1300); t2.remove();
+  $('textoSugerido').textContent = RESPUESTAS.cierre;
+  panel.style.display = 'block';
+  agregar('sugerida', RESPUESTAS.cierre);
+  $('notaEnvio').textContent = 'En la app real, esta respuesta también la enviás vos.';
+  progreso(100); estado.textContent = '✅ Demo completada. La respuesta siempre es sugerida, nunca automática.';
+}
+
+async function iniciar() {
+  if (corriendo) return;
+  reset(); corriendo = true;
+  $('btnIniciar').disabled = true;
+  const e = ESCENARIOS[escenario];
+  $('subtitulo').textContent = 'en línea · 387 327 3401 · ' + e.palabra;
+  agregar('sistema', 'Cliente nuevo escribió por WhatsApp (simulación)');
+  estado.textContent = 'El cliente escribe…'; progreso(8);
+
+  for (let i = 0; i < e.mensajes.length; i++) {
+    const t = escribiendo('el cliente está escribiendo…');
+    await pausa(1200); t.remove();
+    agregar('cliente', e.mensajes[i]);
+    progreso(18 + i * 14);
+    await pausa(500);
+  }
+
+  const tFoto = escribiendo('el cliente está enviando una foto…');
+  await pausa(1000); tFoto.remove();
+  agregarFoto();
+  progreso(34);
+  await pausa(600);
+
+  estado.textContent = 'La app detectó la palabra: ' + e.palabra;
+  agregar('sistema', '🔎 Palabra clave detectada: ' + e.palabra);
+  const t3 = escribiendo('la app está preparando la respuesta…');
+  await pausa(1500); t3.remove();
+
+  $('textoSugerido').textContent = RESPUESTAS[e.respuesta];
+  panel.style.display = 'block';
+  agregar('sugerida', RESPUESTAS[e.respuesta]);
+  progreso(55);
+  estado.textContent = 'Respuesta lista. Tocá «Simular envío» para continuar.';
+  esperandoEnvio = true;
+}
+
+$('btnIniciar').addEventListener('click', iniciar);
+</script>
+</body>
+</html>

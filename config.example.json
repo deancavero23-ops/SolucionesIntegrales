@@ -1,0 +1,44 @@
+{
+  "negocio": {
+    "nombre": "Soluciones Integrales",
+    "telefono": "3873273401",
+    "telefonoFormateado": "387 327 3401",
+    "zona": "San Fernando del Valle de Catamarca"
+  },
+  "modalidades": ["a domicilio", "en el taller"],
+  "servicios": [
+    "Mantenimiento y reparación de lavarropas",
+    "Aires acondicionados",
+    "Electrodomésticos en general",
+    "Mantenimiento de computadoras",
+    "Actualización de computadoras",
+    "Aire acondicionado de auto",
+    "Electricidad",
+    "Plomería",
+    "Construcción"
+  ],
+  "publicacion": {
+    "cadaDias": 2,
+    "plataformas": ["whatsapp", "instagram", "facebook", "tiktok"],
+    "aprobacionManual": true,
+    "modoSimulacion": true,
+    "horario": "09:00"
+  },
+  "respuestas": {
+    "preguntarModalidad": true,
+    "derivarHumano": true,
+    "horarioAtencion": "Lun a Vie 09:00-18:00"
+  },
+  "informes": {
+    "formato": "pdf",
+    "incluirRecomendaciones": true,
+    "incluirGarantia": true
+  },
+  "credenciales": {
+    "metaToken": "",
+    "tiktokToken": "",
+    "whatsappToken": "",
+    "telefonoBusinessId": ""
+  },
+  "bitacora": "logs/actividad.jsonl"
+}
