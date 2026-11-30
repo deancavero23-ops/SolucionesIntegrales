@@ -1,7 +1,15 @@
 # Soluciones Integrales
 
+**APK descargable (como Silvia):** https://github.com/deancavero23-ops/SolucionesIntegrales/releases/tag/v1.0.0 · archivo `SolucionesIntegrales-1.0.0.apk` (3.323.658 bytes) · SHA-256 `41D35800B44337B0DB8526F69B0FD3C306E9E0232EDE96DE70C54743700B94C5` · QR `qr-descargar-apk.png`
+
 **App instalable (PWA):** https://deancavero23-ops.github.io/SolucionesIntegrales/app-movil/  
 **QR de instalación:** `qr-instalar.png` (cualquier navegador) y `qr-instalar-chrome.png` (Android: abre Chrome directo, ideal para Infinix) · guía: `instalar.html`  
+
+### APK descargable
+- Es un **Trusted Web Activity** generado con Bubblewrap (mismo esquema que Lumen y Silvia). Se compila en GitHub Actions (`.github/workflows/apk.yml`) al pushear un tag `v*`.
+- La Release `v1.0.0` contiene el APK firmado y `SHA256-APK.txt`.
+- QR directo: `qr-descargar-apk.png` → URL del asset. Al escanearse descarga el APK; Android puede pedir habilitar «fuentes desconocidas» para ese archivo.
+- Copia local: `descargas/SolucionesIntegrales-1.0.0.apk` (la carpeta `descargas` se ignora en Git).
 
 ### Instalar en el celular (no es una descarga)
 El QR **abre** la app; para que quede como ícono hay que instalarla desde el menú del navegador:

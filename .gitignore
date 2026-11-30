@@ -1,0 +1,8 @@
+# APKs descargados localmente (se publican en GitHub Releases)
+descargas/
+# Claves de firma generadas en CI
+android/*.keystore
+# Archivos generados por Gradle
+android/.gradle/
+android/app/build/
+android/build/
