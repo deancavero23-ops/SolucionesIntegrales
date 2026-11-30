@@ -16,7 +16,10 @@ header p{margin:2px 0 0;font-size:13px;opacity:.9}
 main{max-width:720px;margin:0 auto;padding:18px}
 .tarjeta{background:#fff;border:2px solid #dcdcdc;border-radius:14px;padding:18px;margin-bottom:14px;text-align:center}
 .tarjeta h2{margin:0 0 10px;color:#f07010;font-size:19px}
-.qr{width:280px;max-width:100%;border:1px solid #dcdcdc;border-radius:12px;background:#fff}
+.qr{width:250px;max-width:100%;border:1px solid #dcdcdc;border-radius:12px;background:#fff}
+.qrgrid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.qrgrid h3{font-size:15px;color:#1a1a1a;margin:0 0 8px}
+.qrgrid>div{max-width:280px}
 ol{text-align:left;line-height:1.6;padding-left:22px;margin:8px 0}
 li{margin:7px 0}
 a.enlace{color:#f07010;font-weight:700;word-break:break-all}
@@ -33,8 +36,19 @@ a.enlace{color:#f07010;font-weight:700;word-break:break-all}
 </header>
 <main>
   <div class="tarjeta">
-    <h2>1. Escaneá el QR</h2>
-    <img class="qr" src="qr-instalar.png" alt="QR para instalar la app">
+    <h2>1. Escaneá un QR</h2>
+    <div class="qrgrid">
+      <div>
+        <h3>Android — abre Chrome directo</h3>
+        <img class="qr" src="qr-instalar-chrome.png" alt="QR que abre Chrome en Android">
+        <p class="aviso">Recomendado para Infinix, Samsung, Motorola, etc. Si tu escáner no lo reconoce, usá el otro QR.</p>
+      </div>
+      <div>
+        <h3>Cualquier celular</h3>
+        <img class="qr" src="qr-instalar.png" alt="QR para instalar la app">
+        <p class="aviso">Abre la app en el navegador por defecto. Después seguí con el paso 2.</p>
+      </div>
+    </div>
     <p class="aviso">Si te abre el navegador y no pasa nada más, seguí con el paso 2. Eso es normal: <b>primero se abre, después se instala</b>.</p>
     <a class="boton verde" href="https://deancavero23-ops.github.io/SolucionesIntegrales/app-movil/" target="_blank" rel="noopener">Abrir la app</a>
   </div>
@@ -42,6 +56,7 @@ a.enlace{color:#f07010;font-weight:700;word-break:break-all}
   <div class="tarjeta">
     <h2>2. Según tu celular</h2>
     <div id="pasos" class="destacado">Detectando tu navegador…</div>
+    <p class="aviso">Si tu escáner solo muestra el texto del enlace y no lo abre: tocá <b>Abrir enlace</b> o <b>Abrir en navegador</b>. Si te sale una lista de apps, elegí <b>Chrome</b>.</p>
     <p class="aviso">También podés abrir la app y tocar el botón <b>📲 Instalar app en mi celular</b>: te muestra los pasos y, si el navegador lo permite, instala directo.</p>
   </div>
 

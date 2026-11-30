@@ -1,7 +1,7 @@
 # Soluciones Integrales
 
 **App instalable (PWA):** https://deancavero23-ops.github.io/SolucionesIntegrales/app-movil/  
-**QR de instalación:** `qr-instalar.png` (en la raíz del repo) · guía: `instalar.html`  
+**QR de instalación:** `qr-instalar.png` (cualquier navegador) y `qr-instalar-chrome.png` (Android: abre Chrome directo, ideal para Infinix) · guía: `instalar.html`  
 
 ### Instalar en el celular (no es una descarga)
 El QR **abre** la app; para que quede como ícono hay que instalarla desde el menú del navegador:
@@ -10,6 +10,7 @@ El QR **abre** la app; para que quede como ícono hay que instalarla desde el me
 - **iPhone + Safari:** botón **Compartir** → **Agregar a pantalla de inicio**.
 - Si la abriste desde WhatsApp/Facebook/Instagram/Telegram: menú → **Abrir en Chrome** (o Safari) y recién ahí instalar.
 - Dentro de la app hay un botón **📲 Instalar app en mi celular** que dispara el instalador nativo o muestra los pasos según el navegador.
+- En Android se puede escanear `qr-instalar-chrome.png`: usa un `intent://...package=com.android.chrome` para abrir Chrome directamente desde el escáner (verificado al decodificarlo). Si el escáner no lo respeta, usar `qr-instalar.png` y elegir Chrome en «Abrir con».
   
 **Repositorio:** https://github.com/deancavero23-ops/SolucionesIntegrales · automatización comercial
 
